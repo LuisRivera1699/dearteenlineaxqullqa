@@ -103,3 +103,42 @@ export function matchesPriceRangeFilter(
   const hi = max ?? min!;
   return lo <= filterMax && hi >= filterMin;
 }
+
+function normalizeMediumKey(medium: string): string {
+  return stripDiacritics(medium.trim().toLowerCase());
+}
+
+export function artworkBySlug(
+  artworks: Artwork[],
+  slug: string,
+): Artwork | undefined {
+  return artworks.find((a) => a.slug === slug);
+}
+
+export function otherArtworksSameMedium(
+  artworks: Artwork[],
+  current: { slug: string; medium: string },
+  limit = 5,
+): Artwork[] {
+  const key = normalizeMediumKey(current.medium);
+  return artworks
+    .filter(
+      (a) =>
+        a.slug !== current.slug &&
+        normalizeMediumKey(a.medium) === key,
+    )
+    .slice(0, limit);
+}
+
+export function otherArtworksSameArtist(
+  artworks: Artwork[],
+  current: { slug: string; artistSlug: string },
+  limit = 5,
+): Artwork[] {
+  return artworks
+    .filter(
+      (a) =>
+        a.slug !== current.slug && a.artistSlug === current.artistSlug,
+    )
+    .slice(0, limit);
+}

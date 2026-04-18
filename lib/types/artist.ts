@@ -5,6 +5,19 @@ export type ArtistSocial = {
   linkedin?: string;
 };
 
+/**
+ * Contacto para compra (principalmente qullqa gallery: no checkout en web).
+ * Distinto de `web` / `social` del perfil público.
+ */
+export type ArtistPurchaseContact = {
+  contactName?: string;
+  email?: string;
+  /** Celular; enlaces WhatsApp usan dígitos internacionales. */
+  phone?: string;
+  web?: string;
+  instagram?: string;
+};
+
 /** Modelo completo para futuro detalle; el catálogo usa solo nombre, apellido, imagen y slug. */
 export type Artist = {
   slug: string;
@@ -17,4 +30,6 @@ export type Artist = {
   birthDate?: string | null;
   web?: string | null;
   social?: ArtistSocial;
+  /** Solo qullqa gallery: datos opcionales para modal “contacta al artista”. */
+  purchaseContact?: ArtistPurchaseContact;
 };

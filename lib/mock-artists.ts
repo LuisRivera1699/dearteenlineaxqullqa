@@ -15,7 +15,15 @@ export const mockArtistsDearteenlinea: Artist[] = [
     imageUrl: portrait("photo-1494790108377-be9c29b29330"),
     nationality: "ES",
     birthDate: "1984-03-12",
-    description: "Pintura y ensayo sobre memoria colectiva.",
+    description:
+      "Su obra recorre la pintura y el ensayo visual sobre memoria colectiva y territorio. Expone en Europa y Latinoamérica; obra en colecciones públicas y privadas. Combina óleo y instalación ligera para habitar el espacio entre el recuerdo y el presente.",
+    web: "https://example.com/lucia-aguilar",
+    social: {
+      instagram: "https://www.instagram.com/example.lucia.aguilar",
+      facebook: "https://www.facebook.com/example.lucia.aguilar",
+      twitter: "https://twitter.com/example_lucia_aguilar",
+      linkedin: "https://www.linkedin.com/in/example-lucia-aguilar",
+    },
   },
   {
     slug: "martin-benitez",
@@ -124,13 +132,33 @@ export const mockArtistsQullqaGallery: Artist[] = [
     firstName: "Ana",
     lastName: "Avelar",
     imageUrl: portrait("photo-1534528741775-53994a69daeb"),
-    description: "Cerámica contemporánea.",
+    nationality: "PT",
+    birthDate: "1990-07-21",
+    description:
+      "Trabaja la cerámica contemporánea y el volumen como relato: piezas de gres y porcelana que exploran la textura, la luz y el cuerpo. Formación en Lisboa y residencias en São Paulo; su obra dialoga con la artesanía tradicional y la escena digital.",
+    web: "https://example.com/ana-avelar",
+    social: {
+      instagram: "https://www.instagram.com/example.ana.avelar",
+      facebook: "https://www.facebook.com/example.ana.avelar",
+      twitter: "https://twitter.com/example_ana_avelar",
+      linkedin: "https://www.linkedin.com/in/example-ana-avelar",
+    },
+    purchaseContact: {
+      contactName: "Ana Avelar — estudio",
+      email: "contacto@example-ana-avelar.com",
+      phone: "+351912345678",
+      web: "https://example.com/compras-ana-avelar",
+      instagram: "https://www.instagram.com/example.ana.avelar",
+    },
   },
   {
     slug: "bruno-barreto",
     firstName: "Bruno",
     lastName: "Barreto",
     nationality: "BR",
+    purchaseContact: {
+      contactName: "Estudio Barreto",
+    },
   },
   {
     slug: "clara-cordeiro",

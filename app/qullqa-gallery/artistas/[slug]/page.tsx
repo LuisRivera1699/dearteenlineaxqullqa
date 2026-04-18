@@ -1,30 +1,55 @@
-import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
+import { ArtistDetail } from "@/components/artist-detail";
 import { FlowHeader } from "@/components/flow-header";
+import { mockArtistsQullqaGallery } from "@/lib/mock-artists";
+import { mockArtworksQullqaGallery } from "@/lib/mock-artworks-qullqa-gallery";
+import {
+  artistBySlugFromList,
+  artistFullName,
+  artworksByArtistSlug,
+} from "@/lib/artist-utils";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function QullqaGalleryArtistPlaceholderPage({
+export async function generateMetadata({
   params,
-}: PageProps) {
-  await params;
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const artist = artistBySlugFromList(mockArtistsQullqaGallery, slug);
+  if (!artist) {
+    return { title: "Artista" };
+  }
+  const name = artistFullName(artist);
+  return {
+    title: `${name} | qullqa gallery`,
+    description:
+      artist.description?.slice(0, 160) ??
+      `Ficha de ${name} en qullqa gallery.`,
+  };
+}
+
+export default async function QullqaGalleryArtistPage({ params }: PageProps) {
+  const { slug } = await params;
+  const artist = artistBySlugFromList(mockArtistsQullqaGallery, slug);
+  if (!artist) notFound();
+
+  const artworks = artworksByArtistSlug(mockArtworksQullqaGallery, slug);
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <FlowHeader variant="qullqa-gallery" />
-      <main className="flex flex-1 flex-col px-4 py-16 md:px-6">
-        <div className="mx-auto max-w-lg text-center">
-          <p className="text-muted-foreground [font-family:var(--font-manrope)]">
-            Ficha del artista — próximamente.
-          </p>
-          <Link
-            href="/qullqa-gallery/artistas"
-            className="mt-8 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline [font-family:var(--font-manrope)]"
-          >
-            Volver a artistas
-          </Link>
+      <main className="flex-1">
+        <div className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-12">
+          <ArtistDetail
+            artist={artist}
+            artworks={artworks}
+            basePath="/qullqa-gallery"
+            flow="qullqa-gallery"
+          />
         </div>
       </main>
     </div>

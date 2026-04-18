@@ -34,7 +34,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceMin: 800,
     priceMax: 800,
     priceLabel: "USD 800",
-    imageUrls: [ceramic],
+    imageUrls: [ceramic, abstractA],
     videoUrls: [],
   },
   {
