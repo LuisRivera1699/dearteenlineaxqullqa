@@ -1,0 +1,40 @@
+---
+description: Marcas dearteenlinea y qullqa, flujos y rutas del sitio
+alwaysApply: true
+---
+
+# Marcas y flujos
+
+## dearteenlinea
+
+Galería web con obras **curadas**: artistas consolidados, artistas jóvenes y arte de **mercado secundario**. La curaduría garantiza calidad para los visitantes.
+
+## qullqa y qullqa gallery
+
+**Qullqa** es la plataforma (artistas y coleccionistas) para gestionar obras. Quienes usan qullqa pueden publicar obras visibles al público en **qullqa gallery**.
+
+En este sitio, “qullqa gallery” es el flujo que muestra ese escaparate público; no confundir con la app de gestión completa de Qullqa.
+
+## Rutas
+
+- `/` — Entrada: elección de flujo (path selector).
+- `/dearteenlinea` — Galería curada dearteenlinea: header + hero de marca (banner imagen + texto).
+- `/dearteenlinea/artistas` — Catálogo de artistas (mockeado): grilla nombre + foto, filtro A–Z por apellido; enlace a `/dearteenlinea/artistas/[slug]` (detalle aún no implementado, solo stub).
+- `/dearteenlinea/obras` — Catálogo de obras (mockeado): buscador, filtros (categoría de curaduría solo en este flujo, medio, técnica, precio), tarjetas con carrusel de medios; enlace a `/dearteenlinea/obras/[slug]` (stub “próximamente”, como artistas).
+- `/qullqa-gallery` — qullqa gallery: header + hero de marca, botón «Ir a qullqa» hacia `https://qulqa.art`, y sección **Herramientas Qullqa** con enlaces a productos (URLs en `assets-cursor/qullqa/products.md` / `lib/qullqa-products.ts`).
+- `/qullqa-gallery/artistas` — Igual criterio de catálogo que dearteenlinea; datos mock en `lib/mock-artists.ts`; detalle `/qullqa-gallery/artistas/[slug]` pendiente.
+- `/qullqa-gallery/obras` — Catálogo de obras con la misma estructura que dearteenlinea (sin filtro de categoría de curaduría); mocks en `lib/mock-artworks-qullqa-gallery.ts`; enlace a `/qullqa-gallery/obras/[slug]` (stub).
+
+En ambos flujos el header incluye enlaces **Artistas** y **Obras** hacia las rutas de catálogo correspondientes.
+
+## Idioma
+
+UI y copy orientado a **español** salvo que el producto pida otro idioma.
+
+## Fuente canónica de copy
+
+Definiciones largas y texto de negocio: [assets-cursor/definicion-marcas.md](assets-cursor/definicion-marcas.md). Si cambia el mensaje de marca, actualizar ahí y alinear reglas.
+
+## Mantenimiento
+
+Si cambian rutas, nombres de flujo o mensaje de marca, actualizar este archivo y `definicion-marcas.md`.
