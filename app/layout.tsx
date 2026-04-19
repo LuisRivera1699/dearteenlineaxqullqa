@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Roboto } from "next/font/google";
+import { Cormorant_Garamond, Manrope, Roboto } from "next/font/google";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -12,6 +12,14 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500"],
+});
+
+/** Títulos de sección en home (estilo editorial / artístico). */
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -28,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${roboto.variable} ${manrope.variable} h-full antialiased`}
+      className={`${roboto.variable} ${manrope.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

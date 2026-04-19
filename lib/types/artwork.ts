@@ -22,4 +22,6 @@ export type Artwork = {
   priceMax?: number | null;
   imageUrls: string[];
   videoUrls: string[];
+  /** Fecha de alta para listados “últimas obras” (ISO YYYY-MM-DD). */
+  addedAt?: string;
 };

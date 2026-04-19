@@ -75,6 +75,8 @@ export type ArtworkMediaViewerProps = {
   stopNavigationOnControls?: boolean;
   /** Clases del contenedor con ratio (p. ej. aspect-[4/5]). */
   className?: string;
+  /** Ratio del área de imagen/vídeo (por defecto retrato para detalle). */
+  aspectClassName?: string;
   imageSizes: string;
   /** Botón “Ver en pantalla completa” (solo detalle de obra). */
   enableFullscreen?: boolean;
@@ -84,6 +86,7 @@ export function ArtworkMediaViewer({
   artwork,
   stopNavigationOnControls = false,
   className,
+  aspectClassName = "aspect-[4/5]",
   imageSizes,
   enableFullscreen = false,
 }: ArtworkMediaViewerProps) {
@@ -93,13 +96,27 @@ export function ArtworkMediaViewer({
   );
   const [index, setIndex] = useState(0);
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   const n = items.length;
   const safeIndex = n === 0 ? 0 : Math.min(index, n - 1);
+
+  useEffect(() => {
+    setIndex(0);
+  }, [artwork.slug]);
 
   const go = (dir: -1 | 1) => {
     if (n <= 1) return;
     setIndex((i) => (i + dir + n) % n);
   };
+
+  /** Avance automático cada 5s; se reinicia al cambiar de slide; pausa al hover. */
+  useEffect(() => {
+    if (n <= 1 || carouselPaused) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % n);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [n, carouselPaused, safeIndex]);
 
   const wrapControl = (e: SyntheticEvent) => {
     if (stopNavigationOnControls) stopCardNavigation(e);
@@ -135,11 +152,16 @@ export function ArtworkMediaViewer({
         </>
       ) : null}
       {n === 0 ? (
-        <div className="flex aspect-[4/5] size-full items-center justify-center bg-gradient-to-br from-muted to-muted-foreground/10 text-xs text-muted-foreground">
+        <div
+          className={cn(
+            "flex size-full items-center justify-center bg-gradient-to-br from-muted to-muted-foreground/10 text-xs text-muted-foreground",
+            aspectClassName,
+          )}
+        >
           Sin imagen
         </div>
       ) : n === 1 ? (
-        <div className="relative aspect-[4/5] w-full">
+        <div className={cn("relative w-full", aspectClassName)}>
           {items[0]!.type === "image" ? (
             <Image
               src={items[0]!.url}
@@ -154,7 +176,11 @@ export function ArtworkMediaViewer({
           )}
         </div>
       ) : (
-        <div className="relative aspect-[4/5] w-full">
+        <div
+          className={cn("relative w-full", aspectClassName)}
+          onMouseEnter={() => setCarouselPaused(true)}
+          onMouseLeave={() => setCarouselPaused(false)}
+        >
           <div className="relative size-full overflow-hidden">
             {items.map((item, i) => (
               <div

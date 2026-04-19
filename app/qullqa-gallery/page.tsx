@@ -1,9 +1,16 @@
 import { FlowHeader } from "@/components/flow-header";
 import { FlowHeroBanner } from "@/components/flow-hero-banner";
+import { HomeExploreByMediumSection } from "@/components/home-explore-medium-section";
+import { HomeLatestArtworksSection } from "@/components/home-latest-artworks-section";
 import { QullqaProductsSection } from "@/components/qullqa-products-section";
 import { flowHeroImages } from "@/lib/flow-hero-assets";
+import { mockArtistsQullqaGallery } from "@/lib/mock-artists";
+import { mockArtworksQullqaGallery } from "@/lib/mock-artworks-qullqa-gallery";
+import { latestArtworks } from "@/lib/artwork-utils";
 
 export default function QullqaGalleryPage() {
+  const latest = latestArtworks(mockArtworksQullqaGallery, 5);
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <FlowHeader variant="qullqa-gallery" />
@@ -20,7 +27,21 @@ export default function QullqaGalleryPage() {
           description="Espacio público donde los artistas que usan Qullqa pueden mostrar obras a cualquier visitante. Qullqa es también la plataforma con la que artistas y coleccionistas gestionan y dan valor a sus piezas."
           cta={{ label: "Ir a qullqa", href: "https://qulqa.art" }}
         />
-        <QullqaProductsSection />
+        <div className="flex flex-col gap-10 pb-12 pt-8 md:gap-12 md:pb-16 md:pt-10">
+          <HomeLatestArtworksSection
+            artworks={latest}
+            artists={mockArtistsQullqaGallery}
+            basePath="/qullqa-gallery"
+            flow="qullqa-gallery"
+            variant="violet"
+          />
+          <HomeExploreByMediumSection
+            flow="qullqa-gallery"
+            basePath="/qullqa-gallery"
+            variant="rose"
+          />
+          <QullqaProductsSection />
+        </div>
       </main>
     </div>
   );

@@ -36,6 +36,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 800",
     imageUrls: [ceramic, abstractA],
     videoUrls: [],
+    addedAt: "2026-04-11",
   },
   {
     slug: "onda-barreto",
@@ -48,6 +49,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 2.400",
     imageUrls: [abstractA, abstractB],
     videoUrls: [],
+    addedAt: "2026-04-17",
   },
   {
     slug: "flux-cordeiro",
@@ -57,6 +59,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     technique: "NFT / video",
     imageUrls: [paintB],
     videoUrls: [sampleVideoFlowerMp4],
+    addedAt: "2026-04-05",
   },
   {
     slug: "ruido-duarte",
@@ -66,6 +69,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     technique: "Instalación sonora",
     imageUrls: [],
     videoUrls: [sampleVideoW3SchoolsBbbMp4],
+    addedAt: "2026-03-22",
   },
   {
     slug: "mar-eloy",
@@ -79,6 +83,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 1.500",
     imageUrls: [galleryWall],
     videoUrls: [],
+    addedAt: "2026-04-09",
   },
   {
     slug: "capa-freitas",
@@ -91,6 +96,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 3.200 – 4.000",
     imageUrls: [abstractA],
     videoUrls: [],
+    addedAt: "2026-04-15",
   },
   {
     slug: "nodo-guedes",
@@ -104,6 +110,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 11.000",
     imageUrls: [sculpture],
     videoUrls: [],
+    addedAt: "2026-02-10",
   },
   {
     slug: "voz-holanda",
@@ -117,6 +124,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 950",
     imageUrls: [booksArt, paintA],
     videoUrls: [],
+    addedAt: "2026-04-18",
   },
   {
     slug: "pulso-inacio",
@@ -126,6 +134,7 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     technique: "Tinta sobre papel",
     imageUrls: [interior],
     videoUrls: [],
+    addedAt: "2026-04-01",
   },
   {
     slug: "mesa-jardim",
@@ -138,5 +147,6 @@ export const mockArtworksQullqaGallery: Artwork[] = [
     priceLabel: "USD 2.100 – 2.800",
     imageUrls: [studio],
     videoUrls: [],
+    addedAt: "2025-12-15",
   },
 ];

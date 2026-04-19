@@ -41,6 +41,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceMax: 14500,
     imageUrls: [abstractA, abstractB],
     videoUrls: [],
+    addedAt: "2026-04-02",
   },
   {
     slug: "lineas-benitez",
@@ -56,6 +57,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceMax: 1200,
     imageUrls: [supplies],
     videoUrls: [],
+    addedAt: "2026-04-14",
   },
   {
     slug: "noche-castro",
@@ -67,6 +69,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceLabel: "Consultar",
     imageUrls: [],
     videoUrls: [sampleVideoFlowerMp4],
+    addedAt: "2026-04-08",
   },
   {
     slug: "puente-dominguez",
@@ -82,6 +85,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceLabel: "USD 9.500",
     imageUrls: [sculpture],
     videoUrls: [],
+    addedAt: "2026-03-01",
   },
   {
     slug: "memoria-estevez",
@@ -95,6 +99,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceLabel: "USD 3.500 – 4.200",
     imageUrls: [paintB, abstractC],
     videoUrls: [sampleVideoFlowerMp4, sampleVideoW3SchoolsBbbMp4],
+    addedAt: "2026-04-18",
   },
   {
     slug: "mapa-fernandez",
@@ -106,6 +111,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     technique: "Serigrafía",
     imageUrls: [interior],
     videoUrls: [],
+    addedAt: "2025-11-20",
   },
   {
     slug: "jardin-gomez",
@@ -120,6 +126,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceLabel: "USD 6.000",
     imageUrls: [paintA],
     videoUrls: [],
+    addedAt: "2026-04-12",
   },
   {
     slug: "vacío-herrera",
@@ -130,6 +137,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     technique: "Mixta sobre tela",
     imageUrls: [studio, booksArt],
     videoUrls: [],
+    addedAt: "2026-04-06",
   },
   {
     slug: "espejo-iglesias",
@@ -144,6 +152,7 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceLabel: "USD 1.800",
     imageUrls: [galleryWall],
     videoUrls: [],
+    addedAt: "2026-04-16",
   },
   {
     slug: "corte-jimenez",
@@ -158,5 +167,6 @@ export const mockArtworksDearteenlinea: Artwork[] = [
     priceLabel: "USD 4.500 – 5.200",
     imageUrls: [exhibit],
     videoUrls: [],
+    addedAt: "2024-09-01",
   },
 ];

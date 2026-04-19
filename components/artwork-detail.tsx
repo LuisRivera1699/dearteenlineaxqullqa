@@ -204,7 +204,7 @@ export function ArtworkDetail({
           >
             Otras obras en {artwork.medium}
           </h2>
-          <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-4 xl:grid-cols-5 xl:gap-5">
+          <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-5 xl:gap-5">
             {relatedByMedium.map((a) => (
               <li key={a.slug} className="flex min-h-0 min-w-0 w-full">
                 <ArtworkCard
@@ -237,7 +237,7 @@ export function ArtworkDetail({
               Ver todas las obras de {artistName}
             </Link>
           </p>
-          <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-4 xl:grid-cols-5 xl:gap-5">
+          <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-5 xl:gap-5">
             {relatedByArtist.map((a) => (
               <li key={a.slug} className="flex min-h-0 min-w-0 w-full">
                 <ArtworkCard

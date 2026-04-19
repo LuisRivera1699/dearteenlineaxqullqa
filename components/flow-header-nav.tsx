@@ -16,10 +16,18 @@ export function FlowHeaderNav({ variant }: FlowHeaderNavProps) {
   const base = variant === "dearteenlinea" ? "/dearteenlinea" : "/qullqa-gallery";
   const artistasPath = `${base}/artistas`;
   const obrasPath = `${base}/obras`;
+  const contactoPath = `${base}/contacto`;
+  const nosotrosPath = `${base}/nosotros`;
   const isArtistas =
     pathname === artistasPath || pathname?.startsWith(`${artistasPath}/`) === true;
   const isObras =
     pathname === obrasPath || pathname?.startsWith(`${obrasPath}/`) === true;
+  const isContacto =
+    pathname === contactoPath ||
+    pathname?.startsWith(`${contactoPath}/`) === true;
+  const isNosotros =
+    pathname === nosotrosPath ||
+    pathname?.startsWith(`${nosotrosPath}/`) === true;
 
   return (
     <nav
@@ -46,6 +54,26 @@ export function FlowHeaderNav({ variant }: FlowHeaderNavProps) {
         )}
       >
         Obras
+      </Link>
+      <Link
+        href={nosotrosPath}
+        className={cn(
+          "text-muted-foreground transition hover:text-foreground",
+          isNosotros &&
+            "text-foreground underline decoration-1 underline-offset-4",
+        )}
+      >
+        Nosotros
+      </Link>
+      <Link
+        href={contactoPath}
+        className={cn(
+          "text-muted-foreground transition hover:text-foreground",
+          isContacto &&
+            "text-foreground underline decoration-1 underline-offset-4",
+        )}
+      >
+        Contacto
       </Link>
     </nav>
   );

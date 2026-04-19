@@ -1,6 +1,6 @@
 import { stripDiacritics } from "@/lib/artist-utils";
 import type { Artist } from "@/lib/types/artist";
-import type { Artwork } from "@/lib/types/artwork";
+import type { Artwork, ArtworkDearteCategory } from "@/lib/types/artwork";
 import type { PriceBucketId } from "@/lib/artwork-taxonomy";
 import {
   priceSliderDomainMax,
@@ -141,4 +141,29 @@ export function otherArtworksSameArtist(
         a.slug !== current.slug && a.artistSlug === current.artistSlug,
     )
     .slice(0, limit);
+}
+
+/** Orden por `addedAt` descendente; sin fecha al final (orden estable del array). */
+export function latestArtworks(artworks: Artwork[], limit: number): Artwork[] {
+  const scored = artworks.map((a, i) => ({
+    a,
+    t: a.addedAt ? new Date(a.addedAt).getTime() : Number.NEGATIVE_INFINITY,
+    i,
+  }));
+  scored.sort((x, y) => {
+    if (x.t !== y.t) return y.t - x.t;
+    return x.i - y.i;
+  });
+  return scored.slice(0, limit).map((s) => s.a);
+}
+
+export function latestArtworksInCategory(
+  artworks: Artwork[],
+  category: ArtworkDearteCategory,
+  limit: number,
+): Artwork[] {
+  return latestArtworks(
+    artworks.filter((a) => a.category === category),
+    limit,
+  );
 }

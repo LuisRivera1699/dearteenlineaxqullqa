@@ -1,9 +1,19 @@
 import { ArtworkCatalog } from "@/components/artwork-catalog";
 import { FlowHeader } from "@/components/flow-header";
+import { parseCategoriaParam, parseMedioParam } from "@/lib/artwork-catalog-url";
 import { mockArtistsDearteenlinea } from "@/lib/mock-artists";
 import { mockArtworksDearteenlinea } from "@/lib/mock-artworks-dearteenlinea";
+import { mediumsDearteenlinea } from "@/lib/artwork-taxonomy";
 
-export default function DearteenlineaObrasPage() {
+type PageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function DearteenlineaObrasPage({ searchParams }: PageProps) {
+  const sp = await searchParams;
+  const initialMedio = parseMedioParam(sp.medio, mediumsDearteenlinea);
+  const initialCategoria = parseCategoriaParam(sp.categoria);
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <FlowHeader variant="dearteenlinea" />
@@ -19,6 +29,8 @@ export default function DearteenlineaObrasPage() {
             artists={mockArtistsDearteenlinea}
             basePath="/dearteenlinea"
             flow="dearteenlinea"
+            initialMedio={initialMedio}
+            initialCategoria={initialCategoria}
           />
         </div>
       </main>

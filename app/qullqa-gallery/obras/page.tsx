@@ -1,9 +1,18 @@
 import { ArtworkCatalog } from "@/components/artwork-catalog";
 import { FlowHeader } from "@/components/flow-header";
+import { parseMedioParam } from "@/lib/artwork-catalog-url";
 import { mockArtistsQullqaGallery } from "@/lib/mock-artists";
 import { mockArtworksQullqaGallery } from "@/lib/mock-artworks-qullqa-gallery";
+import { mediumsQullqaGallery } from "@/lib/artwork-taxonomy";
 
-export default function QullqaGalleryObrasPage() {
+type PageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function QullqaGalleryObrasPage({ searchParams }: PageProps) {
+  const sp = await searchParams;
+  const initialMedio = parseMedioParam(sp.medio, mediumsQullqaGallery);
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <FlowHeader variant="qullqa-gallery" />
@@ -21,6 +30,7 @@ export default function QullqaGalleryObrasPage() {
             flow="qullqa-gallery"
             nameClassName="[font-family:var(--font-manrope)]"
             searchInputClassName="[font-family:var(--font-manrope)]"
+            initialMedio={initialMedio}
           />
         </div>
       </main>

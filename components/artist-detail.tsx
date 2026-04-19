@@ -175,7 +175,7 @@ export function ArtistDetail({
             Aún no hay obras listadas para este artista.
           </p>
         ) : (
-          <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-4 xl:grid-cols-4 xl:gap-5">
+          <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4 xl:gap-5">
             {artworks.map((artwork) => (
               <li
                 key={artwork.slug}

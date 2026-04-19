@@ -35,6 +35,10 @@ type ArtworkCatalogProps = {
   flow: ArtworkCatalogFlow;
   nameClassName?: string;
   searchInputClassName?: string;
+  /** Desde `?medio=` (ya validado en la página). */
+  initialMedio?: string;
+  /** Desde `?categoria=` solo dearteenlinea (ya validado). */
+  initialCategoria?: ArtworkDearteCategory;
 };
 
 function filterFields(flow: ArtworkCatalogFlow): {
@@ -220,15 +224,24 @@ export function ArtworkCatalog({
   flow,
   nameClassName,
   searchInputClassName,
+  initialMedio,
+  initialCategoria,
 }: ArtworkCatalogProps) {
   const { mediums, techniques } = filterFields(flow);
   const [search, setSearch] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<
     Set<ArtworkDearteCategory>
-  >(() => new Set());
-  const [selectedMediums, setSelectedMediums] = useState<Set<string>>(
-    () => new Set(),
+  >(() =>
+    flow === "dearteenlinea" && initialCategoria
+      ? new Set<ArtworkDearteCategory>([initialCategoria])
+      : new Set(),
   );
+  const [selectedMediums, setSelectedMediums] = useState<Set<string>>(() => {
+    if (initialMedio && mediums.includes(initialMedio)) {
+      return new Set([initialMedio]);
+    }
+    return new Set();
+  });
   const [selectedTechniques, setSelectedTechniques] = useState<Set<string>>(
     () => new Set(),
   );
@@ -462,7 +475,7 @@ export function ArtworkCatalog({
               Ninguna obra coincide con tu búsqueda o filtros.
             </p>
           ) : (
-            <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-4 xl:grid-cols-4 xl:gap-5">
+            <ul className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4 xl:gap-5">
               {filtered.map((artwork) => {
                 const artist = artistBySlug(artists, artwork.artistSlug);
                 const artistName = artistDisplayName(artist);
