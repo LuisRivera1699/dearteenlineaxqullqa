@@ -103,6 +103,22 @@ export function FlowFooter({ variant }: FlowFooterProps) {
             </div>
           </nav>
         </div>
+
+        <p
+          className={cn(
+            "mt-8 border-t border-border/50 pt-6 text-center text-xs text-muted-foreground md:text-left",
+            qullqa && "[font-family:var(--font-manrope)]",
+          )}
+        >
+          <a
+            href="https://teamaurora.pe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            Construido por Aurora AI Driven Software Factory 2026
+          </a>
+        </p>
       </div>
     </footer>
   );
