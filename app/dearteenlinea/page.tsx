@@ -13,7 +13,7 @@ export default function DearteenlineaPage() {
   const latest = latestArtworks(mockArtworksDearteenlinea, 5);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <>
       <FlowHeader variant="dearteenlinea" />
       <main className="flex flex-1 flex-col">
         <FlowHeroBanner
@@ -65,6 +65,6 @@ export default function DearteenlineaPage() {
           />
         </div>
       </main>
-    </div>
+    </>
   );
 }

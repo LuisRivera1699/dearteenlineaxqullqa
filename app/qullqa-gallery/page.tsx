@@ -12,7 +12,7 @@ export default function QullqaGalleryPage() {
   const latest = latestArtworks(mockArtworksQullqaGallery, 5);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <>
       <FlowHeader variant="qullqa-gallery" />
       <main className="flex flex-1 flex-col">
         <FlowHeroBanner
@@ -43,6 +43,6 @@ export default function QullqaGalleryPage() {
           <QullqaProductsSection />
         </div>
       </main>
-    </div>
+    </>
   );
 }

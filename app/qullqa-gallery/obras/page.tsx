@@ -14,7 +14,7 @@ export default async function QullqaGalleryObrasPage({ searchParams }: PageProps
   const initialMedio = parseMedioParam(sp.medio, mediumsQullqaGallery);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <>
       <FlowHeader variant="qullqa-gallery" />
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-12">
@@ -34,6 +34,6 @@ export default async function QullqaGalleryObrasPage({ searchParams }: PageProps
           />
         </div>
       </main>
-    </div>
+    </>
   );
 }

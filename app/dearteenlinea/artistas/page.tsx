@@ -4,7 +4,7 @@ import { mockArtistsDearteenlinea } from "@/lib/mock-artists";
 
 export default function DearteenlineaArtistasPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <>
       <FlowHeader variant="dearteenlinea" />
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-12">
@@ -19,6 +19,6 @@ export default function DearteenlineaArtistasPage() {
           />
         </div>
       </main>
-    </div>
+    </>
   );
 }

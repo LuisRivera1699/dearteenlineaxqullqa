@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function QullqaNosotrosPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <>
       <FlowHeader variant="qullqa-gallery" />
       <main className="flex-1">
         <NosotrosPage />
       </main>
-    </div>
+    </>
   );
 }

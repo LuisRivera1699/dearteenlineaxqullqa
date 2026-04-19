@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function DearteenlineaNosotrosPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <>
       <FlowHeader variant="dearteenlinea" />
       <main className="flex-1">
         <NosotrosPage />
       </main>
-    </div>
+    </>
   );
 }

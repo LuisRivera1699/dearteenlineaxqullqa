@@ -1,4 +1,5 @@
 import { DearteenlineaCatalogPromo } from "@/components/dearteenlinea-catalog-promo";
+import { FlowFooter } from "@/components/flow-footer";
 
 export default function DearteenlineaLayout({
   children,
@@ -7,7 +8,10 @@ export default function DearteenlineaLayout({
 }>) {
   return (
     <>
-      {children}
+      <div className="flex min-h-dvh flex-col bg-background">
+        {children}
+        <FlowFooter variant="dearteenlinea" />
+      </div>
       <DearteenlineaCatalogPromo />
     </>
   );
