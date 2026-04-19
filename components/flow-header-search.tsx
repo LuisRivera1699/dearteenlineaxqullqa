@@ -27,6 +27,8 @@ export function FlowHeaderSearch({ variant, artists, artworks }: FlowHeaderSearc
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  /** Evita cerrar el panel en blur antes del click/tap en resultados (móvil). */
+  const blurCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [value, setValue] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
@@ -44,20 +46,33 @@ export function FlowHeaderSearch({ variant, artists, artworks }: FlowHeaderSearc
 
   const showPanel = panelOpen && trimmed.length > 0;
 
-  const closePanel = useCallback(() => {
-    setPanelOpen(false);
+  const clearBlurCloseTimer = useCallback(() => {
+    if (blurCloseTimerRef.current != null) {
+      clearTimeout(blurCloseTimerRef.current);
+      blurCloseTimerRef.current = null;
+    }
   }, []);
+
+  const closePanel = useCallback(() => {
+    clearBlurCloseTimer();
+    setPanelOpen(false);
+  }, [clearBlurCloseTimer]);
+
+  useEffect(() => {
+    return () => clearBlurCloseTimer();
+  }, [clearBlurCloseTimer]);
 
   useEffect(() => {
     if (!panelOpen) return;
     const onPointerDown = (e: PointerEvent) => {
       const el = rootRef.current;
       if (!el || el.contains(e.target as Node)) return;
+      clearBlurCloseTimer();
       closePanel();
     };
     document.addEventListener("pointerdown", onPointerDown, true);
     return () => document.removeEventListener("pointerdown", onPointerDown, true);
-  }, [panelOpen, closePanel]);
+  }, [panelOpen, closePanel, clearBlurCloseTimer]);
 
   useEffect(() => {
     if (!panelOpen) return;
@@ -83,13 +98,24 @@ export function FlowHeaderSearch({ variant, artists, artworks }: FlowHeaderSearc
   };
 
   const handleFocus = () => {
+    clearBlurCloseTimer();
     setPanelOpen(true);
   };
 
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    const next = e.relatedTarget;
-    if (next instanceof Node && rootRef.current?.contains(next)) return;
-    closePanel();
+  /**
+   * En móvil, el blur suele ejecutarse antes que el click en el enlace; si cerramos
+   * al instante, el panel desaparece y la navegación no ocurre. Retrasamos el cierre.
+   */
+  const handleInputBlur = () => {
+    clearBlurCloseTimer();
+    blurCloseTimerRef.current = setTimeout(() => {
+      blurCloseTimerRef.current = null;
+      setPanelOpen(false);
+    }, 320);
+  };
+
+  const handleResultsPointerDownCapture = () => {
+    clearBlurCloseTimer();
   };
 
   const noResults =
@@ -140,6 +166,7 @@ export function FlowHeaderSearch({ variant, artists, artworks }: FlowHeaderSearc
           id={panelId}
           role="region"
           aria-label="Resultados de búsqueda"
+          onPointerDownCapture={handleResultsPointerDownCapture}
           className={cn(
             "absolute left-0 right-0 top-full z-50 mt-1.5 max-h-[min(20rem,55vh)] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg",
             textClass,
