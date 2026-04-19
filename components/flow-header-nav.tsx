@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export type FlowHeaderVariant = "dearteenlinea" | "qullqa-gallery";
@@ -32,7 +33,7 @@ export function FlowHeaderNav({ variant }: FlowHeaderNavProps) {
   return (
     <nav
       className={cn(
-        "flex items-center gap-6 text-sm font-medium",
+        "flex shrink-0 items-center gap-6 text-sm font-medium",
         variant === "qullqa-gallery" && "[font-family:var(--font-manrope)]",
       )}
       aria-label="Secciones del sitio"
@@ -60,7 +61,7 @@ export function FlowHeaderNav({ variant }: FlowHeaderNavProps) {
         className={cn(
           "text-muted-foreground transition hover:text-foreground",
           isNosotros &&
-            "text-foreground underline decoration-1 underline-offset-4",
+          "text-foreground underline decoration-1 underline-offset-4",
         )}
       >
         Nosotros
@@ -70,11 +71,34 @@ export function FlowHeaderNav({ variant }: FlowHeaderNavProps) {
         className={cn(
           "text-muted-foreground transition hover:text-foreground",
           isContacto &&
-            "text-foreground underline decoration-1 underline-offset-4",
+          "text-foreground underline decoration-1 underline-offset-4",
         )}
       >
         Contacto
       </Link>
+      {variant === "dearteenlinea" ? (
+        <Link
+          href="/qullqa-gallery"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "border-border dark:border-input",
+          )}
+          aria-label="Ir a la galería qullqa"
+        >
+          Ir a qullqa gallery
+        </Link>
+      ) : (
+        <Link
+          href="/dearteenlinea"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "border-border dark:border-input [font-family:var(--font-manrope)]",
+          )}
+          aria-label="Ir a dearteenlinea"
+        >
+          Ir a dearteenlinea
+        </Link>
+      )}
     </nav>
   );
 }

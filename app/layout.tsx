@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope, Roboto } from "next/font/google";
+
+import { CookieConsentBanner } from "@/components/cookie-consent-banner";
+import { WhatsAppFloatButton } from "@/components/whatsapp-float-button";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -38,7 +41,11 @@ export default function RootLayout({
       lang="es"
       className={`${roboto.variable} ${manrope.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <CookieConsentBanner />
+        <WhatsAppFloatButton />
+      </body>
     </html>
   );
 }

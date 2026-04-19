@@ -129,7 +129,21 @@
   }
 }
 
+@keyframes whatsapp-float-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 @layer utilities {
+  .animate-whatsapp-float-bounce {
+    animation: whatsapp-float-bounce 1.6s ease-in-out infinite;
+  }
+
   /** Carruseles horizontales: scroll sin barra visible (trackpad, arrastre, touch). */
   .scrollbar-hide {
     -ms-overflow-style: none;
